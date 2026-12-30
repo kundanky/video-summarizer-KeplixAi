@@ -17,8 +17,8 @@ import Faq from "../components/Faq.astro";
       <div class="w-full max-w-3xl mx-auto">
         <Hero />
         <!-- EasyUI Spotlight Card shell around the app -->
-        <div class="spotlight card p-0 overflow-hidden shadow-xl shadow-zinc-900/5" id="app-card">
-          <div class="p-4 sm:p-5 border-b border-zinc-100 dark:border-zinc-800"><TabSwitcher /></div>
+        <div class="spotlight card p-0 overflow-hidden shadow-sm" id="app-card">
+          <div class="p-4 sm:p-5 border-b border-border"><TabSwitcher /></div>
           <div class="p-5 sm:p-6 space-y-4"><Source /><UrlCard /></div>
           <div class="px-5 sm:px-6 pb-6"><EmptyState /><SummaryCard /></div>
         </div>
@@ -26,12 +26,12 @@ import Faq from "../components/Faq.astro";
         <Faq />
       </div>
     </main>
-    <footer class="border-t border-zinc-200/70 dark:border-zinc-800 py-8 text-center text-xs text-zinc-500 dark:text-zinc-500">
+    <footer class="border-t border-border py-8 text-center text-xs text-muted-foreground">
       <div class="mb-3 flex justify-center gap-5 text-sm">
-        <a href="/about" class="hover:text-primary-600 transition">About</a>
-        <a href="/privacy" class="hover:text-primary-600 transition">Privacy</a>
-        <a href="/terms" class="hover:text-primary-600 transition">Terms</a>
-        <a href="/contact" class="hover:text-primary-600 transition">Contact</a>
+        <a href="/about" class="hover:text-foreground transition">About</a>
+        <a href="/privacy" class="hover:text-foreground transition">Privacy</a>
+        <a href="/terms" class="hover:text-foreground transition">Terms</a>
+        <a href="/contact" class="hover:text-foreground transition">Contact</a>
       </div>
       <p>© {new Date().getFullYear()} Keplix AI · Summaries are AI-generated from video transcripts — verify important details.</p>
     </footer>

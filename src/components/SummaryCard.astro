@@ -2,15 +2,15 @@
 ---
 <!-- EasyUI AI Response + Skeleton, adapted -->
 <section class="mt-2" aria-live="polite">
-  <div class="rounded-3xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.03] overflow-hidden">
-    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-zinc-200 dark:border-white/10">
+  <div class="rounded-3xl border border-border bg-surface overflow-hidden">
+    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-border">
       <div class="flex items-center gap-2">
         <span class="h-2 w-2 rounded-full bg-primary-500" aria-hidden="true"></span>
-        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">AI Summary</span>
+        <span class="text-xs font-mono font-medium whitespace-nowrap uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">AI Summary</span>
       </div>
       <div class="flex gap-2">
-        <button id="copy-btn" class="rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-transparent px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:border-primary-500/50 hover:text-primary-600 transition">Copy</button>
-        <button id="download-btn" class="rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-transparent px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:border-primary-500/50 hover:text-primary-600 transition">Download</button>
+        <button id="copy-btn" class="rounded-xl border border-border bg-transparent hover:bg-surface px-3 py-1.5 text-xs font-medium text-muted-foreground hover:border-border-hover hover:text-foreground transition">Copy</button>
+        <button id="download-btn" class="rounded-xl border border-border bg-transparent hover:bg-surface px-3 py-1.5 text-xs font-medium text-muted-foreground hover:border-border-hover hover:text-foreground transition">Download</button>
       </div>
     </div>
     <div class="p-5 sm:p-6">
@@ -19,7 +19,7 @@
         <div class="skeleton-line w-5/6"></div><div class="skeleton-line w-2/3"></div>
         <p class="pt-2 text-sm text-zinc-500">Reading the transcript and writing your summary…</p>
       </div>
-      <p id="summary-content" class="min-h-[120px] text-[15px] text-zinc-700 dark:text-zinc-200 leading-7 whitespace-pre-wrap">Your AI summary will appear here. Paste a YouTube link above and press Summarize Video.</p>
+      <p id="summary-content" class="min-h-[120px] text-[15px] text-foreground/90 leading-7 whitespace-pre-wrap">Your AI summary will appear here. Paste a YouTube link above and press Summarize Video.</p>
     </div>
   </div>
 </section>

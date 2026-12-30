@@ -8,10 +8,10 @@
         <div class="relative">
           <svg class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
           <input id="content-input" type="url" inputmode="url" placeholder="Paste link here..." autocomplete="off" spellcheck="false" class="input-field" aria-label="Video link" />
-          <button type="button" id="paste-btn" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-xl bg-zinc-100 dark:bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-primary-600 transition">Paste</button>
+          <button type="button" id="paste-btn" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-xl bg-zinc-100 dark:bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition">Paste</button>
         </div>
 
-        <div id="upload-zone" class="hidden border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 text-center hover:border-primary-500/50 transition-colors cursor-pointer group">
+        <div id="upload-zone" class="hidden border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 text-center hover:border-border-hover transition-colors cursor-pointer group">
             <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">📁</div>
             <p class="text-sm text-zinc-500">Click to upload or drag and drop</p>
             <p class="text-[10px] text-zinc-400 mt-1 uppercase tracking-widest">Supports MP3, WAV, PDF</p>
@@ -19,7 +19,7 @@
         </div>
 
         <!-- EasyUI Alert, adapted -->
-        <p id="content-error" role="alert" class="hidden rounded-2xl border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-300"></p>
+        <p id="content-error" role="alert" class="hidden rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"></p>
 
         <button
           id="generate-button"
@@ -55,7 +55,7 @@
         <div class="p-3">
           <h3
             id="preview-title"
-            class="font-medium text-sm leading-snug text-zinc-900 dark:text-zinc-100">
+            class="font-medium text-sm leading-snug text-foreground">
           </h3>
           <p
             id="preview-author"

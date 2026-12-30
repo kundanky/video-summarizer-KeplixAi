@@ -1,11 +1,11 @@
 ---
 ---
 <!-- EasyUI Animated Tabs, adapted: sliding pill indicator -->
-<div class="relative grid grid-cols-3 w-full bg-zinc-100 dark:bg-zinc-800/80 rounded-2xl p-1 h-12" id="tab-switcher" role="tablist" aria-label="Content type">
-  <div id="tab-indicator" class="absolute h-[calc(100%-8px)] top-1 left-1 w-[calc((100%-8px)/3)] bg-white dark:bg-zinc-700 rounded-xl shadow-sm transition-transform duration-300" style="transition-timing-function:cubic-bezier(.34,1.4,.64,1)"></div>
-  <button data-tab="link" role="tab" aria-selected="true" class="relative z-10 text-sm font-medium rounded-xl transition-colors">Link</button>
-  <button data-tab="audio" role="tab" aria-selected="false" class="relative z-10 text-sm font-medium rounded-xl text-zinc-500 transition-colors">Audio</button>
-  <button data-tab="text" role="tab" aria-selected="false" class="relative z-10 text-sm font-medium rounded-xl text-zinc-500 transition-colors">Text</button>
+<div class="relative grid grid-cols-3 w-full bg-muted rounded-xl p-1 h-12" id="tab-switcher" role="tablist" aria-label="Content type">
+  <div id="tab-indicator" class="absolute h-[calc(100%-8px)] top-1 left-1 w-[calc((100%-8px)/3)] bg-card border shadow-sm rounded-lg transition-transform duration-300" style="transition-timing-function:cubic-bezier(.34,1.4,.64,1)"></div>
+  <button data-tab="link" role="tab" aria-selected="true" class="relative z-10 text-sm font-medium rounded-lg transition-colors">Link</button>
+  <button data-tab="audio" role="tab" aria-selected="false" class="relative z-10 text-sm font-medium rounded-lg text-muted-foreground transition-colors">Audio</button>
+  <button data-tab="text" role="tab" aria-selected="false" class="relative z-10 text-sm font-medium rounded-lg text-muted-foreground transition-colors">Text</button>
 </div>
 <script>
   const btns = document.querySelectorAll('#tab-switcher button');
@@ -13,8 +13,8 @@
   btns.forEach((btn, index) => {
     btn.addEventListener('click', () => {
       if (indicator) indicator.style.transform = `translateX(${index * 100}%)`;
-      btns.forEach(b => { b.setAttribute('aria-selected','false'); b.classList.add('text-zinc-500'); });
-      btn.setAttribute('aria-selected','true'); btn.classList.remove('text-zinc-500');
+      btns.forEach(b => { b.setAttribute('aria-selected','false'); b.classList.add('text-muted-foreground'); });
+      btn.setAttribute('aria-selected','true'); btn.classList.remove('text-muted-foreground');
       window.dispatchEvent(new CustomEvent('tab-change', { detail: { tab: (btn as HTMLElement).dataset.tab } }));
     });
   });
