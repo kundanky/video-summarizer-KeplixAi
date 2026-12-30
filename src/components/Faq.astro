@@ -1,14 +1,9 @@
 ---
-const faqs = [
-  { q:"Which videos can Keplix summarize?", a:"YouTube videos that have captions — manual or auto-generated. Watch, Shorts, embed and youtu.be links all work. If a video has no captions, Keplix tells you clearly instead of making something up." },
-  { q:"Where does the summary come from?", a:"Keplix fetches the video's transcript and asks the AI model to summarize that text, so the overview and key points reflect what was actually said." },
-  { q:"Are Instagram, TikTok, audio and text supported?", a:"Not yet — those tabs are marked coming soon. YouTube links are the supported path today." },
-  { q:"Can I save my summary?", a:"Yes. Use Copy to put it on your clipboard, or Download to save it as a plain text file." },
-];
+import { faqs } from "../data/faqs";
 ---
 <!-- EasyUI Smooth Accordion / FAQ, adapted -->
 <section id="faq" class="mt-12 scroll-mt-24">
-  <h2 class="text-center text-2xl sm:text-3xl font-bold tracking-tight">Questions</h2>
+  <h2 class="text-center text-2xl sm:text-3xl font-bold tracking-tight">YouTube summarizer FAQ</h2>
   <div class="mt-6 space-y-3">
     {faqs.map(f => (
       <div class="faq-item card overflow-hidden" data-open="false">

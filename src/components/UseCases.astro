@@ -1,0 +1,19 @@
+---
+const cases = [
+  { t:"Lectures & tutorials", d:"Turn a two-hour lecture into an overview and key points before you commit to watching it in full." },
+  { t:"Podcasts & interviews", d:"Get the main arguments and takeaways from long conversations, straight from what was said." },
+  { t:"Research & study notes", d:"Copy or download the summary as text and drop it into your notes, docs or revision file." },
+];
+---
+<section id="use-cases" class="mt-12 scroll-mt-24" aria-labelledby="use-cases-heading">
+  <h2 id="use-cases-heading" class="text-center text-2xl sm:text-3xl font-bold tracking-tight">Summarize any captioned YouTube video</h2>
+  <p class="mx-auto mt-2 max-w-xl text-center text-sm leading-6 text-muted-foreground sm:text-base">Keplix AI reads the transcript — not just the title — so summaries stay grounded in the video itself.</p>
+  <div class="mt-6 grid gap-4 sm:grid-cols-3">
+    {cases.map(c => (
+      <article class="spotlight card overflow-hidden p-5">
+        <h3 class="font-semibold">{c.t}</h3>
+        <p class="mt-1.5 text-sm leading-6 text-muted-foreground">{c.d}</p>
+      </article>
+    ))}
+  </div>
+</section>
