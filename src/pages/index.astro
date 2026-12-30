@@ -26,14 +26,14 @@ import Faq from "../components/Faq.astro";
         <Faq />
       </div>
     </main>
-    <footer class="border-t border-border py-8 text-center text-xs text-muted-foreground">
-      <div class="mb-3 flex justify-center gap-5 text-sm">
-        <a href="/about" class="hover:text-foreground transition">About</a>
-        <a href="/privacy" class="hover:text-foreground transition">Privacy</a>
-        <a href="/terms" class="hover:text-foreground transition">Terms</a>
-        <a href="/contact" class="hover:text-foreground transition">Contact</a>
-      </div>
-      <p>© {new Date().getFullYear()} Keplix AI · Summaries are AI-generated from video transcripts — verify important details.</p>
+    <footer class="mt-6 border-t border-border px-4 pt-12 pb-14 text-center text-xs text-muted-foreground sm:pt-14 sm:pb-16">
+      <nav aria-label="Footer" class="mb-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm sm:gap-x-9">
+        <a href="/about" class="px-1 py-2 hover:text-foreground transition">About</a>
+        <a href="/privacy" class="px-1 py-2 hover:text-foreground transition">Privacy</a>
+        <a href="/terms" class="px-1 py-2 hover:text-foreground transition">Terms</a>
+        <a href="/contact" class="px-1 py-2 hover:text-foreground transition">Contact</a>
+      </nav>
+      <p class="mx-auto max-w-xl leading-6">© {new Date().getFullYear()} Keplix AI · Summaries are AI-generated from video transcripts — verify important details.</p>
     </footer>
   </div>
   <script>
