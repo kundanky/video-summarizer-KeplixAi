@@ -9,10 +9,11 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://ai-youtube-summarizer-lake.vercel.app',
+	site: 'https://keplixai.vercel.app' // TODO: change to custom domain after purchase; canonical/sitemap/OG update automatically
+	,
 	output: 'server',
 	adapter: vercel(),
-	integrations: [mdx(), sitemap(), clerk()],
+	integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/dashboard') && !page.includes('/blog') && !page.includes('/rss') }), clerk()],
     vite: {
         plugins: [tailwindcss()],
     },
