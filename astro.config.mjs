@@ -9,7 +9,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: 'https://ai-youtube-summarizer-lake.vercel.app',
 	output: 'server',
 	adapter: vercel(),
 	integrations: [mdx(), sitemap(), clerk()],

@@ -1,20 +1,20 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import type { AIProvider } from "./provider";
 
 export class GeminiProvider implements AIProvider {
-  private genAI: GoogleGenerativeAI;
-  private model: any;
+  private genAI: GoogleGenAI;
+  private model: string;
 
   constructor(apiKey: string, modelName: string) {
-    this.genAI = new GoogleGenerativeAI(apiKey);
-    const model = modelName && modelName.trim() !== '' ? modelName : 'gemini-2.5-flash';
-    this.model = this.genAI.getGenerativeModel({ model });
+    this.genAI = new GoogleGenAI({ apiKey });
+    this.model = modelName && modelName.trim() !== '' ? modelName : 'gemini-2.5-flash';
   }
 
   async summarize(text: string): Promise<string> {
-    const prompt = `Summarize the following text concisely: \n\n${text}`;
-    const result = await this.model.generateContent(prompt);
-    const response = await result.response;
-    return response.text();
+    const response = await this.genAI.models.generateContent({
+      model: this.model,
+      contents: text,
+    });
+    return response.text ?? '';
   }
 }
