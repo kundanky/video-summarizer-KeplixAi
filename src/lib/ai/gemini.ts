@@ -7,7 +7,7 @@ export class GeminiProvider implements AIProvider {
 
   constructor(apiKey: string, modelName: string) {
     this.genAI = new GoogleGenAI({ apiKey });
-    this.model = modelName && modelName.trim() !== '' ? modelName : 'gemini-2.5-flash';
+    this.model = modelName && modelName.trim() !== '' ? modelName : 'gemini-3.5-flash-lite';
   }
 
   async summarize(text: string): Promise<string> {
