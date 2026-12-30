@@ -1,0 +1,21 @@
+---
+const steps = [
+  { n:"01", t:"Paste the link", d:"Drop in any YouTube watch, Shorts or youtu.be link. Keplix checks it and shows the video preview." },
+  { n:"02", t:"We read the transcript", d:"The summary is built from the video's actual captions — not guessed from the title or URL." },
+  { n:"03", t:"Get key points", d:"A clear overview plus the main points, ready to copy or download as a text file." },
+];
+---
+<!-- EasyUI Spotlight Card, adapted -->
+<section id="how" class="mt-12 scroll-mt-24">
+  <h2 class="text-center text-2xl sm:text-3xl font-bold tracking-tight">How it works</h2>
+  <p class="mt-2 text-center text-sm sm:text-base text-zinc-500 dark:text-zinc-400">Three steps, no sign-up needed to try.</p>
+  <div class="mt-6 grid gap-4 sm:grid-cols-3">
+    {steps.map(s => (
+      <article class="spotlight card p-5 overflow-hidden">
+        <p class="text-sm font-bold text-primary-500">{s.n}</p>
+        <h3 class="mt-2 font-semibold">{s.t}</h3>
+        <p class="mt-1.5 text-sm leading-6 text-zinc-500 dark:text-zinc-400">{s.d}</p>
+      </article>
+    ))}
+  </div>
+</section>

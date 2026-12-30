@@ -1,33 +1,28 @@
 @import "tailwindcss";
-
 @custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  /* Brand Tokens */
-  --color-primary-50: #f5f3ff;
-  --color-primary-100: #e0e7ff;
-  --color-primary-500: #6366f1; /* Keplix Indigo */
-  --color-primary-600: #4f46e5;
-  --color-primary-700: #4338ca;
-  
-  --radius-card: 24px;   /* rounded-2xl */
-  --radius-input: 12px;  /* rounded-xl */
+  --color-primary-50:#eef2ff; --color-primary-100:#e0e7ff; --color-primary-500:#6366f1; --color-primary-600:#4f46e5; --color-primary-700:#4338ca;
+  --radius-card:24px; --radius-input:14px;
 }
-
 @layer base {
-  body {
-    @apply transition-colors duration-200 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased;
-  }
+  html{scroll-behavior:smooth}
+  body{@apply transition-colors duration-200 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased overflow-x-hidden;}
+  ::selection{background:#c7d2fe}
 }
-
 @layer components {
-  .card {
-    @apply bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[--radius-card] shadow-sm;
-  }
-  .input-field {
-    @apply w-full px-4 py-3 rounded-[--radius-input] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all duration-200;
-  }
-  .btn-primary {
-    @apply w-full rounded-[--radius-input] bg-primary-500 hover:bg-primary-600 active:bg-primary-700 disabled:bg-zinc-200 dark:disabled:bg-zinc-800 text-white font-medium py-3 transition-all duration-200 disabled:cursor-not-allowed;
-  }
+  .card{@apply bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-sm;}
+  .input-field{@apply w-full pl-11 pr-20 py-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-sm sm:text-base focus:ring-4 focus:ring-primary-500/15 focus:border-primary-500 outline-none transition-all duration-200 placeholder:text-zinc-400;}
+  .btn-primary{@apply w-full rounded-2xl bg-primary-500 hover:bg-primary-600 active:bg-primary-700 disabled:bg-zinc-200 dark:disabled:bg-zinc-800 disabled:text-zinc-400 text-white font-semibold py-3.5 transition-all duration-200 disabled:cursor-not-allowed shadow-lg shadow-primary-500/20 disabled:shadow-none;}
+  /* EasyUI-inspired adaptations (React originals at easyui.site/components, reimplemented for Astro/vanilla):
+     Glass Navbar, Animated Tabs, Spotlight Card, Magnetic Button, Skeleton, Smooth Accordion, Alert, Prompt Input */
+  .glass-nav{@apply sticky top-3 z-40 mx-auto flex w-[calc(100%-2rem)] max-w-5xl items-center justify-between rounded-full border border-zinc-200/70 dark:border-white/10 bg-white/75 dark:bg-zinc-900/70 px-4 sm:px-5 py-2.5 shadow-lg shadow-zinc-900/5 backdrop-blur-xl;}
+  .spotlight{position:relative}
+  .spotlight::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(99,102,241,.14),transparent 65%)}
+  .spotlight:hover::before{opacity:1}
+  .skeleton-line{@apply h-3.5 rounded-full bg-zinc-200 dark:bg-zinc-800 animate-pulse;}
+  .faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.33,1,.68,1)}
+  .faq-item[data-open="true"] .faq-panel{grid-template-rows:1fr}
+  .faq-item[data-open="true"] .faq-chevron{transform:rotate(180deg)}
+  .faq-chevron{transition:transform .3s}
+  @media (prefers-reduced-motion: reduce){.spotlight::before{display:none}.faq-panel{transition:none}}
 }

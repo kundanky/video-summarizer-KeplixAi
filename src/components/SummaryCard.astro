@@ -1,65 +1,40 @@
 ---
-
 ---
-
-<section class="mt-6">
-
-  <div class="rounded-[28px] border border-white/10 bg-white/[0.03] backdrop-blur-xl overflow-hidden">
-
-    <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
-
+<!-- EasyUI AI Response + Skeleton, adapted -->
+<section class="mt-2" aria-live="polite">
+  <div class="rounded-3xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.03] overflow-hidden">
+    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-zinc-200 dark:border-white/10">
       <div class="flex items-center gap-2">
-
-        <div class="w-2 h-2 rounded-full bg-white"></div>
-
-        <span class="text-xs uppercase tracking-[0.18em] text-zinc-500">
-          AI Summary
-        </span>
-
+        <span class="h-2 w-2 rounded-full bg-primary-500" aria-hidden="true"></span>
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">AI Summary</span>
       </div>
-
       <div class="flex gap-2">
-
-        <button
-          id="copy-btn"
-          class="rounded-xl border border-white/10 px-3 py-2 text-xs text-zinc-400 hover:bg-white/5 transition">
-
-          Copy
-
-        </button>
-
-        <button
-          id="download-btn"
-          class="rounded-xl border border-white/10 px-3 py-2 text-xs text-zinc-400 hover:bg-white/5 transition">
-
-          Download
-
-        </button>
-
+        <button id="copy-btn" class="rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-transparent px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:border-primary-500/50 hover:text-primary-600 transition">Copy</button>
+        <button id="download-btn" class="rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-transparent px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:border-primary-500/50 hover:text-primary-600 transition">Download</button>
       </div>
-
     </div>
-
-    <div class="p-6">
-
-      <div
-        id="summary-box"
-        class="min-h-[180px]">
-
-        <p
-          id="summary-content"
-          class="text-zinc-300 leading-8 whitespace-pre-wrap">
-
-Your AI summary will appear here.
-
-Paste a YouTube link above and press Generate Summary.
-
-        </p>
-
+    <div class="p-5 sm:p-6">
+      <div id="summary-skeleton" class="hidden space-y-3 py-2" aria-hidden="true">
+        <div class="skeleton-line w-3/4"></div><div class="skeleton-line w-full"></div>
+        <div class="skeleton-line w-5/6"></div><div class="skeleton-line w-2/3"></div>
+        <p class="pt-2 text-sm text-zinc-500">Reading the transcript and writing your summary…</p>
       </div>
-
+      <p id="summary-content" class="min-h-[120px] text-[15px] text-zinc-700 dark:text-zinc-200 leading-7 whitespace-pre-wrap">Your AI summary will appear here. Paste a YouTube link above and press Summarize Video.</p>
     </div>
-
   </div>
-
 </section>
+<script>
+  const content = () => document.getElementById('summary-content')?.textContent?.trim() || '';
+  const copyBtn = document.getElementById('copy-btn');
+  copyBtn?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(content()); copyBtn.textContent = 'Copied ✓'; }
+    catch { copyBtn.textContent = 'Copy failed'; }
+    setTimeout(() => copyBtn.textContent = 'Copy', 1800);
+  });
+  document.getElementById('download-btn')?.addEventListener('click', () => {
+    const blob = new Blob([content()], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'keplix-summary.txt'; a.click();
+    URL.revokeObjectURL(a.href);
+  });
+</script>
