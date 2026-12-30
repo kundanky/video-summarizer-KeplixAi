@@ -1,33 +1,191 @@
 @import "tailwindcss";
-
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  /* Brand Tokens */
-  --color-primary-50: #f5f3ff;
-  --color-primary-100: #e0e7ff;
-  --color-primary-500: #6366f1; /* Keplix Indigo */
-  --color-primary-600: #4f46e5;
-  --color-primary-700: #4338ca;
-  
-  --radius-card: 24px;   /* rounded-2xl */
-  --radius-input: 12px;  /* rounded-xl */
+/*
+ * Theme matched to Kundan's portfolio (kundanky.vercel.app):
+ * monochrome neutral oklch tokens, Geist Sans/Mono, --radius 0.625rem,
+ * inverted black/white primary, hairline borders, no colour accent.
+ * Token values copied from the portfolio's globals.css :root/.dark.
+ */
+:root {
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.145 0 0);
+  --surface: oklch(0.972 0 0);
+  --surface-raised: oklch(0.945 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.145 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.46 0 0);
+  --accent: oklch(0.955 0 0);
+  --accent-foreground: oklch(0.145 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.905 0 0);
+  --border-hover: oklch(0.78 0 0);
+  --input: oklch(0.905 0 0);
+  --ring: oklch(0.556 0 0);
+  --radius: 0.625rem;
+}
+.dark {
+  --background: oklch(0.115 0 0);
+  --foreground: oklch(0.965 0 0);
+  --surface: oklch(0.155 0 0);
+  --surface-raised: oklch(0.195 0 0);
+  --card: oklch(0.15 0 0);
+  --card-foreground: oklch(0.965 0 0);
+  --primary: oklch(0.965 0 0);
+  --primary-foreground: oklch(0.115 0 0);
+  --secondary: oklch(0.19 0 0);
+  --secondary-foreground: oklch(0.965 0 0);
+  --muted: oklch(0.19 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.2 0 0);
+  --accent-foreground: oklch(0.965 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --border-hover: oklch(1 0 0 / 22%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  /* Legacy indigo "primary-*" scale remapped onto the portfolio's
+     monochrome tokens so existing component classes flip with the theme:
+     500/600/700 = primary (black in light, white in dark), tints = surfaces. */
+  --color-primary-50: var(--surface);
+  --color-primary-100: var(--accent);
+  --color-primary-400: var(--muted-foreground);
+  --color-primary-500: var(--primary);
+  --color-primary-600: var(--primary);
+  --color-primary-700: var(--primary);
+  /* Zinc scale nudged onto portfolio neutrals */
+  --color-zinc-50: var(--surface);
+  --color-zinc-100: var(--muted);
+  --color-zinc-200: var(--border);
+  --color-zinc-300: var(--border-hover);
+  --color-zinc-400: var(--muted-foreground);
+  --color-zinc-500: var(--muted-foreground);
+  --color-zinc-600: var(--muted-foreground);
+  --color-zinc-700: var(--surface-raised);
+  --color-zinc-800: var(--surface-raised);
+  --color-zinc-900: var(--card);
+  --color-zinc-950: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-card: calc(var(--radius) * 1.8);
+  --radius-input: var(--radius);
 }
 
 @layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
+  }
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  html,
   body {
-    @apply transition-colors duration-200 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* Instant theme switch (portfolio rule): while .theme-instant is on
+     <html> around a theme flip, suppress colour transitions page-wide. */
+  html.theme-instant *,
+  html.theme-instant *::before,
+  html.theme-instant *::after {
+    transition: none !important;
+  }
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
   }
 }
 
 @layer components {
   .card {
-    @apply bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[--radius-card] shadow-sm;
+    @apply bg-card text-card-foreground border shadow-sm;
+    border-radius: var(--radius-card);
   }
   .input-field {
-    @apply w-full px-4 py-3 rounded-[--radius-input] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all duration-200;
+    @apply w-full pl-11 pr-20 py-3.5 border bg-surface text-sm sm:text-base outline-none transition-colors placeholder:text-muted-foreground;
+    border-radius: var(--radius-input);
+    border-color: var(--input);
+  }
+  .input-field:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 35%, transparent);
   }
   .btn-primary {
-    @apply w-full rounded-[--radius-input] bg-primary-500 hover:bg-primary-600 active:bg-primary-700 disabled:bg-zinc-200 dark:disabled:bg-zinc-800 text-white font-medium py-3 transition-all duration-200 disabled:cursor-not-allowed;
+    @apply w-full bg-primary text-primary-foreground text-sm font-medium py-3.5 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed;
+    border-radius: var(--radius-input);
+  }
+  .btn-primary:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+  /* EasyUI-inspired adaptations (React originals at easyui.site/components,
+     reimplemented for Astro/vanilla): Glass Navbar, Animated Tabs,
+     Spotlight Card, Magnetic Button, Skeleton, Smooth Accordion, Alert,
+     Prompt Input — restyled with portfolio tokens. */
+  .glass-nav {
+    @apply sticky top-3 z-40 mx-auto flex w-[calc(100%-2rem)] max-w-5xl items-center justify-between rounded-full border px-4 sm:px-5 py-2.5 shadow-lg backdrop-blur-xl;
+    background: color-mix(in oklch, var(--background) 78%, transparent);
+    border-color: color-mix(in oklch, var(--border) 80%, transparent);
+    box-shadow: 0 10px 30px color-mix(in oklch, var(--foreground) 6%, transparent);
+  }
+  .spotlight { position: relative; }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in oklch, var(--foreground) 7%, transparent), transparent 65%);
+  }
+  .spotlight:hover::before { opacity: 1; }
+  .skeleton-line { @apply h-3.5 rounded-full bg-muted animate-pulse; }
+  .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s cubic-bezier(0.33, 1, 0.68, 1); }
+  .faq-item[data-open="true"] .faq-panel { grid-template-rows: 1fr; }
+  .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+  .faq-chevron { transition: transform 0.3s; }
+  @media (prefers-reduced-motion: reduce) {
+    .spotlight::before { display: none; }
+    .faq-panel { transition: none; }
   }
 }

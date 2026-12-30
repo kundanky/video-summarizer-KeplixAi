@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { Font } from "astro:assets";
 ---
 
 <!doctype html>
@@ -9,7 +10,10 @@ import "../styles/global.css";
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Keplix AI</title>
+		<Font cssVariable="--font-geist-sans" preload />
+		<Font cssVariable="--font-geist-mono" />
+		<title>Keplix AI — YouTube Video Summarizer</title>
+		<meta name="description" content="Paste a YouTube link and get a clear AI summary with key points, built from the video transcript." />
         <script is:inline>
             // 1. Source of truth for initial theme application
             function getInitialTheme() {
@@ -25,7 +29,7 @@ import "../styles/global.css";
             }
         </script>
 	</head>
-	<body class="bg-white dark:bg-black text-black dark:text-white transition-colors duration-200">
+	<body>
 		<slot />
 	</body>
 </html>

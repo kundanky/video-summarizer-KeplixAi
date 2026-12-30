@@ -1,0 +1,34 @@
+---
+const faqs = [
+  { q:"Which videos can Keplix summarize?", a:"YouTube videos that have captions — manual or auto-generated. Watch, Shorts, embed and youtu.be links all work. If a video has no captions, Keplix tells you clearly instead of making something up." },
+  { q:"Where does the summary come from?", a:"Keplix fetches the video's transcript and asks the AI model to summarize that text, so the overview and key points reflect what was actually said." },
+  { q:"Are Instagram, TikTok, audio and text supported?", a:"Not yet — those tabs are marked coming soon. YouTube links are the supported path today." },
+  { q:"Can I save my summary?", a:"Yes. Use Copy to put it on your clipboard, or Download to save it as a plain text file." },
+];
+---
+<!-- EasyUI Smooth Accordion / FAQ, adapted -->
+<section id="faq" class="mt-12 scroll-mt-24">
+  <h2 class="text-center text-2xl sm:text-3xl font-bold tracking-tight">Questions</h2>
+  <div class="mt-6 space-y-3">
+    {faqs.map(f => (
+      <div class="faq-item card overflow-hidden" data-open="false">
+        <button class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium" aria-expanded="false">
+          <span>{f.q}</span>
+          <svg class="faq-chevron shrink-0 text-zinc-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm leading-6 text-zinc-500 dark:text-zinc-400">{f.a}</p></div></div>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-toggle');
+    btn?.addEventListener('click', () => {
+      const open = item.getAttribute('data-open') === 'true';
+      document.querySelectorAll('.faq-item').forEach(i => { i.setAttribute('data-open','false'); i.querySelector('.faq-toggle')?.setAttribute('aria-expanded','false'); });
+      item.setAttribute('data-open', String(!open));
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+</script>

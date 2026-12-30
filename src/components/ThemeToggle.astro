@@ -3,7 +3,7 @@
 
 <button
   id="theme-toggle"
-  class="p-2 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors duration-200"
+  class="grid h-9 w-9 place-items-center rounded-full border bg-surface/60 text-sm transition-colors hover:border-border-hover hover:bg-surface-raised"
   aria-label="Toggle theme"
 >
   <!-- Icon: Light mode (sun) -->
@@ -16,8 +16,12 @@
   const button = document.getElementById('theme-toggle');
   
   button?.addEventListener('click', () => {
-    // Toggle class
-    document.documentElement.classList.toggle('dark');
+    // Instant theme switch (portfolio rule): suppress colour transitions
+    // while flipping so the page changes immediately, no fade.
+    const root = document.documentElement;
+    root.classList.add('theme-instant');
+    root.classList.toggle('dark');
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-instant')));
     
     // Save preference
     const isDark = document.documentElement.classList.contains('dark');

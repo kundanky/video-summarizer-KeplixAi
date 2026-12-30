@@ -9,7 +9,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: 'https://ai-youtube-summarizer-lake.vercel.app',
 	output: 'server',
 	adapter: vercel(),
 	integrations: [mdx(), sitemap(), clerk()],
@@ -18,26 +18,17 @@ export default defineConfig({
     },
 	fonts: [
 		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
-			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
+			// Geist Sans/Mono — same fonts as Kundan's portfolio
+			provider: fontProviders.google(),
+			name: 'Geist',
+			cssVariable: '--font-geist-sans',
+			fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+		},
+		{
+			provider: fontProviders.google(),
+			name: 'Geist Mono',
+			cssVariable: '--font-geist-mono',
+			fallbacks: ['ui-monospace', 'SFMono-Regular', 'monospace'],
 		},
 	],
 });
