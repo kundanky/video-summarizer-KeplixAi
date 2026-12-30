@@ -1,75 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
-
-// Proof links mirror the portfolio approach: verified, specific links
-// only — no invented metrics, ratings, or testimonials.
-const proofs = [
-  {
-    label: "Portfolio",
-    title: "kundanky.vercel.app",
-    detail: "Projects, skills, and writing — the full picture.",
-    href: "https://kundanky.vercel.app",
-  },
-  {
-    label: "Credential",
-    title: "Harvey Level 1 Legal Engineer",
-    detail: "Certified October 2026 — verify the badge on Credly.",
-    href: "https://www.credly.com/badges/cc99120f-c835-4bb9-ac69-c9635f82d2fd",
-  },
-  {
-    label: "Source code",
-    title: "Keplix AI on GitHub",
-    detail: "This site's code — Astro, Gemini, transcript-based summaries.",
-    href: "https://github.com/kundanky/youtube_video_summarizer",
-  },
-  {
-    label: "GitHub",
-    title: "github.com/kundanky",
-    detail: "Legal-tech systems in Python, SQL, and TypeScript.",
-    href: "https://github.com/kundanky",
-  },
-  {
-    label: "Legal-tech code",
-    title: "Contract / NDA Agreement System",
-    detail: "OOP contract lifecycle code — read it on GitHub.",
-    href: "https://github.com/kundanky/python-learning/blob/main/Legal_tech_python_projects/Contract_NDA_Agreement_OOP.py",
-  },
-  {
-    label: "Legal-tech code",
-    title: "Legal Case Management System",
-    detail: "OOP case management code — read it on GitHub.",
-    href: "https://github.com/kundanky/python-learning/blob/main/Legal_tech_python_projects/legal_OOP.py",
-  },
-];
 ---
 <Layout title="About Keplix AI — AI YouTube Video Summarizer" description="Keplix AI turns long YouTube videos into clear transcript-based summaries with key points. Built by Kundan Kumar Yadav.">
   <Header />
-  <main class="mx-auto w-full max-w-3xl px-4 py-12 sm:py-16">
-    <p class="font-mono text-xs tracking-widest text-muted-foreground uppercase">About</p>
-    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">About Keplix AI</h1>
+  <main class="mx-auto w-full max-w-2xl px-4 py-12">
+    <h1 class="text-3xl font-bold tracking-tight">About Keplix AI</h1>
     <p class="mt-4 leading-7 text-muted-foreground">Keplix AI turns long YouTube videos into clear summaries with key points. Paste a link, and Keplix reads the video's transcript and writes the summary from what was actually said — so you can learn the main ideas in seconds and decide what deserves a full watch.</p>
-    <p class="mt-4 leading-7 text-muted-foreground">Built by <span class="font-medium text-foreground">Kundan Kumar Yadav</span>, B.A. LL.B. student at Yashwantrao Chavan Law College, Pune (class of 2030), focused on corporate/commercial law, contract drafting, and legal-tech. Keplix is built with Astro and Google Gemini, and summaries are transcript-based — grounded in the video's captions, not guessed from the title.</p>
-
-    <h2 class="mt-12 font-mono text-xs tracking-widest text-muted-foreground uppercase">Proof, not promises</h2>
-    <div class="mt-4 grid gap-3 sm:grid-cols-2">
-      {proofs.map((proof) => (
-        <a
-          href={proof.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group min-w-0 rounded-[16px] border border-border bg-surface px-5 py-4 transition hover:border-border-hover hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          <span class="font-mono text-[11px] tracking-widest text-muted-foreground uppercase">{proof.label}</span>
-          <span class="mt-1.5 flex items-start justify-between gap-2 text-[15px] font-semibold tracking-tight text-foreground">
-            <span class="min-w-0 break-words">{proof.title}</span>
-            <span aria-hidden="true" class="shrink-0 text-muted-foreground transition group-hover:text-foreground">↗</span>
-          </span>
-          <span class="mt-1 block text-sm leading-relaxed text-muted-foreground">{proof.detail}</span>
-        </a>
-      ))}
-    </div>
-
-    <a href="/" class="mt-10 inline-block rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-85 transition">Try the summarizer</a>
+    <p class="mt-4 leading-7 text-muted-foreground">Built by Kundan Kumar Yadav as a legal-tech and AI engineering project. Source: <a class="text-foreground underline underline-offset-4 hover:underline" href="https://github.com/kundanky/youtube_video_summarizer">github.com/kundanky/youtube_video_summarizer</a>.</p>
+    <a href="/" class="mt-8 inline-block rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-85 transition">Try the summarizer</a>
   </main>
 </Layout>
