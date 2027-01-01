@@ -22,7 +22,7 @@ const jsonLd = [
 <Layout jsonLd={jsonLd}>
   <div class="min-h-screen flex flex-col">
     <Header />
-    <main class="flex-grow px-4 pb-10">
+    <main id="main" class="flex-grow px-4 pb-10">
       <div class="w-full max-w-3xl mx-auto">
         <Hero />
         <!-- EasyUI Spotlight Card shell around the app -->
@@ -38,10 +38,10 @@ const jsonLd = [
     </main>
     <footer class="mt-6 border-t border-border px-4 pt-12 pb-14 text-center text-xs text-muted-foreground sm:pt-14 sm:pb-16">
       <nav aria-label="Footer" class="mb-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm sm:gap-x-9">
-        <a href="/about" class="px-1 py-2 hover:text-foreground transition">About Keplix AI</a>
-        <a href="/privacy" class="px-1 py-2 hover:text-foreground transition">Privacy Policy</a>
-        <a href="/terms" class="px-1 py-2 hover:text-foreground transition">Terms of Use</a>
-        <a href="/contact" class="px-1 py-2 hover:text-foreground transition">Contact</a>
+        <a href="/about" class="inline-flex min-h-11 items-center px-1 py-2 hover:text-foreground transition-colors">About Keplix AI</a>
+        <a href="/privacy" class="inline-flex min-h-11 items-center px-1 py-2 hover:text-foreground transition-colors">Privacy Policy</a>
+        <a href="/terms" class="inline-flex min-h-11 items-center px-1 py-2 hover:text-foreground transition-colors">Terms of Use</a>
+        <a href="/contact" class="inline-flex min-h-11 items-center px-1 py-2 hover:text-foreground transition-colors">Contact</a>
       </nav>
       <p class="mx-auto max-w-xl leading-6">© {new Date().getFullYear()} Keplix AI · Summaries are AI-generated from video transcripts — verify important details.</p>
     </footer>

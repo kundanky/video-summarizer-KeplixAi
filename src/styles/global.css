@@ -141,7 +141,7 @@
     border-radius: var(--radius-card);
   }
   .input-field {
-    @apply w-full pl-11 pr-20 py-3.5 border bg-surface text-sm sm:text-base outline-none transition-colors placeholder:text-muted-foreground;
+    @apply w-full pl-11 pr-20 py-3.5 border bg-surface text-base outline-none transition-colors placeholder:text-muted-foreground;
     border-radius: var(--radius-input);
     border-color: var(--input);
   }
@@ -150,7 +150,7 @@
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 35%, transparent);
   }
   .btn-primary {
-    @apply w-full bg-primary text-primary-foreground text-sm font-medium py-3.5 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply min-h-11 w-full bg-primary text-primary-foreground text-sm font-medium py-3.5 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed;
     border-radius: var(--radius-input);
   }
   .btn-primary:hover:not(:disabled) {
@@ -187,5 +187,21 @@
   @media (prefers-reduced-motion: reduce) {
     .spotlight::before { display: none; }
     .faq-panel { transition: none; }
+  }
+}
+
+@layer components {
+  /* React Bits BlurText, adapted to plain CSS: words resolve from blur once on load */
+  .hero-word { display: inline-block; animation: hero-word-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes hero-word-in {
+    from { opacity: 0; filter: blur(8px); transform: translateY(6px); }
+    to { opacity: 1; filter: blur(0); transform: none; }
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--ring); outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-word { animation: none; }
+    html { scroll-behavior: auto; }
   }
 }
