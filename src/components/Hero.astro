@@ -1,14 +1,9 @@
----
-const words = ["AI", "YouTube", "Video", "Summarizer"];
----
-<section class="relative py-8 sm:py-12 text-center">
-  <p class="mb-3 text-sm text-muted-foreground">Free to try, no sign-up needed</p>
-  <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05]" aria-label="AI YouTube Video Summarizer">
-    {words.map((w, i) => (
-      <span class="hero-word" style={`animation-delay:${i * 90}ms`} aria-hidden="true">{w}{i === 1 ? <br class="hidden sm:block" /> : " "}</span>
-    ))}<span class="text-primary-500" aria-hidden="true">.</span>
+<section class="relative px-1 pt-7 pb-6 sm:py-12 text-center">
+  <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Free · No sign-up to try</p>
+  <h1 class="text-[2.55rem] sm:text-6xl font-semibold tracking-tight leading-[1.08] sm:leading-[1.05]">
+    AI YouTube Video<br />Summarizer<span class="text-primary-500">.</span>
   </h1>
-  <p class="mt-4 text-muted-foreground text-base sm:text-lg max-w-xl mx-auto">
-    Paste a YouTube link and get a clear summary with key points, built from the video's actual transcript.
+  <p class="mt-4 text-muted-foreground text-[15px] leading-relaxed sm:text-lg max-w-xl mx-auto">
+    Paste a YouTube link and get a clear AI summary with key points, built from the video's actual transcript, in seconds.
   </p>
 </section>
